@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="is-loading">
+  <!-- Page Load Splash Overlay -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-ring">
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loader-title" id="loader-title">Welcome</div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Warm Night Pixel/Bokeh Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <canvas id="bg-canvas"></canvas>
+    <img id="custom-bg-img" class="custom-bg-media hidden" alt="" />
+    <video id="custom-bg-video" class="custom-bg-media hidden" autoplay loop muted playsinline></video>
+    <div class="bg-pixel-grid"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Interactive Rain Canvas -->
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+  <main class="bio-wrapper">
+    <div class="bio-container">
+      <!-- Banner & Avatar Header -->
+      <header class="profile-header">
+        <div class="banner-card rain-surface">
+          <div class="banner-art">
+            <canvas id="banner-canvas" aria-hidden="true"></canvas>
+            <img id="custom-banner-img" class="custom-banner-media hidden" alt="" />
+            <video id="custom-banner-video" class="custom-banner-media hidden" autoplay loop muted playsinline></video>
+            <div class="banner-text-scatter" aria-hidden="true">
+              <span class="scatter-row"></span>
+              <span class="scatter-script"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avatar-wrap">
+          <div class="avatar-ring rain-surface">
+            <!-- Custom Chibi SVG Avatar -->
+            <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Avatar">
+              <defs>
+                <radialGradient id="av-bg" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#3a2822" />
+                  <stop offset="100%" stop-color="#19110f" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#av-bg)" />
+              <!-- Hair back -->
+              <path
+                d="M24 58 C22 30, 42 18, 60 18 C78 18, 98 30, 96 58 C95 72, 88 82, 80 86 L40 86 C32 82, 25 72, 24 58Z"
+                fill="#1d1a21" />
+              <!-- Face -->
+              <ellipse cx="60" cy="63" rx="28" ry="26" fill="#ffe6d5" />
+              <!-- Blush -->
+              <ellipse cx="41" cy="68" rx="5.5" ry="3" fill="#ff8f8f" opacity="0.55" />
+              <ellipse cx="79" cy="68" rx="5.5" ry="3" fill="#ff8f8f" opacity="0.55" />
+              <!-- Eyes -->
+              <ellipse cx="47" cy="61" rx="6" ry="7.2" fill="#1b141a" />
+              <ellipse cx="73" cy="61" rx="6" ry="7.2" fill="#1b141a" />
+              <circle cx="47" cy="62" r="3.2" fill="#c93b4b" />
+              <circle cx="73" cy="62" r="3.2" fill="#c93b4b" />
+              <circle cx="45" cy="58.5" r="2.1" fill="#ffffff" />
+              <circle cx="71" cy="58.5" r="2.1" fill="#ffffff" />
+              <circle cx="49" cy="64" r="1" fill="#ffffff" opacity="0.8" />
+              <circle cx="75" cy="64" r="1" fill="#ffffff" opacity="0.8" />
+              <!-- Cute cat mouth -->
+              <path d="M55 72 Q57.5 75 60 72 Q62.5 75 65 72" fill="none" stroke="#8a4b4b" stroke-width="1.8"
+                stroke-linecap="round" />
+              <!-- Hair bangs -->
+              <path
+                d="M27 52 C30 28, 48 20, 60 20 C74 20, 90 29, 93 52 C88 43, 81 39, 76 47 C72 38, 64 36, 59 50 C55 37, 45 38, 41 48 C36 40, 31 44, 27 52Z"
+                fill="#231f27" />
+              <!-- Decorative stickers -->
+              <circle cx="34" cy="30" r="6" fill="#ff5c7c" />
+              <path d="M34 27 L35.5 30 L34 33 L32.5 30 Z" fill="#fff" />
+              <circle cx="84" cy="28" r="6.5" fill="#f59e0b" />
+              <circle cx="89" cy="50" r="5" fill="#8b5cf6" />
+              <circle cx="29" cy="76" r="5.5" fill="#ec4899" opacity="0.9" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="profile-name"></h1>
+        <p class="profile-subtitle"></p>
+        <div class="profile-views">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="view-count">0</span> lượt truy cập
+        </div>
+
+        <!-- Social Icons Row -->
+        <nav class="social-row" aria-label="Liên kết mạng xã hội">
+          <a href="#tiktok" data-social="tiktok" class="social-btn rain-surface" title="TikTok" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z" />
+            </svg>
+          </a>
+          <a href="#discord-profile" data-social="discord" class="social-btn rain-surface" title="Discord" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.2 13.5.2 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9L17.8 21a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.2 15.2c-1.2 0-2.1-1.1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.6 0c-1.2 0-2.1-1.1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z" />
+            </svg>
+          </a>
+          <a href="#facebook" data-social="facebook" class="social-btn rain-surface" title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z" />
+            </svg>
+          </a>
+          <a href="#spotify" data-social="spotify" class="social-btn rain-surface" title="Spotify" aria-label="Spotify">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21 9.57 9.57 0 0 0-8.1-.55.62.62 0 1 1-.46-1.15 10.8 10.8 0 0 1 9.21.63.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26 11.96 11.96 0 0 0-9.95-.67.78.78 0 1 1-.56-1.45 13.52 13.52 0 0 1 11.32.79.78.78 0 0 1 .26 1.07Zm.11-2.83a14.43 14.43 0 0 0-11.9-.73.93.93 0 1 1-.66-1.74 16.29 16.29 0 0 1 13.49.84.93.93 0 0 1-.93 1.63Z" />
+            </svg>
+          </a>
+          <a href="mailto:example@gmail.com" data-social="email" class="social-btn rain-surface" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Bio Quote -->
+        <div class="quote-box">
+          <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          <p></p>
+        </div>
+      </header>
+
+      <!-- Section: KHÁM PHÁ -->
+      <section class="section-block" aria-labelledby="explore-heading">
+        <div class="section-label" id="explore-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+          <span>KHÁM PHÁ</span>
+        </div>
+
+        <div class="explore-grid">
+          <button class="glass-card link-card rain-surface" data-modal="donate" type="button">
+            <div class="card-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <div class="card-title">DONATE</div>
+              <div class="card-desc"></div>
+            </div>
+          </button>
+
+          <button class="glass-card link-card rain-surface" data-modal="hiseri" type="button">
+            <div class="card-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <div class="card-content">
+              <div class="card-title">Hey Seri</div>
+              <div class="card-desc">Bộ sưu tập</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: ĐANG NGHE SPOTIFY / Discord RPC -->
+      <section class="section-block" aria-label="Đang nghe Spotify">
+        <div class="glass-card activity-card spotify-activity rain-surface">
+          <div class="rpc-header">
+            <div class="rpc-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21 9.57 9.57 0 0 0-8.1-.55.62.62 0 1 1-.46-1.15 10.8 10.8 0 0 1 9.21.63.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26 11.96 11.96 0 0 0-9.95-.67.78.78 0 1 1-.56-1.45 13.52 13.52 0 0 1 11.32.79.78.78 0 0 1 .26 1.07Zm.11-2.83a14.43 14.43 0 0 0-11.9-.73.93.93 0 1 1-.66-1.74 16.29 16.29 0 0 1 13.49.84.93.93 0 0 1-.93 1.63Z" />
+              </svg>
+              <span class="activity-status"></span>
+            </div>
+            <div class="rpc-header-right">
+              <span id="studio-timer" class="activity-timer">0:00:00</span>
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rpc-body">
+            <div class="rpc-thumb-wrap">
+              <div class="activity-thumb">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21 9.57 9.57 0 0 0-8.1-.55.62.62 0 1 1-.46-1.15 10.8 10.8 0 0 1 9.21.63.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26 11.96 11.96 0 0 0-9.95-.67.78.78 0 1 1-.56-1.45 13.52 13.52 0 0 1 11.32.79.78.78 0 0 1 .26 1.07Zm.11-2.83a14.43 14.43 0 0 0-11.9-.73.93.93 0 1 1-.66-1.74 16.29 16.29 0 0 1 13.49.84.93.93 0 0 1-.93 1.63Z" />
+                </svg>
+              </div>
+              <span class="rpc-spotify-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.86.21 9.57 9.57 0 0 0-8.1-.55.62.62 0 1 1-.46-1.15 10.8 10.8 0 0 1 9.21.63.62.62 0 0 1 .21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26 11.96 11.96 0 0 0-9.95-.67.78.78 0 1 1-.56-1.45 13.52 13.52 0 0 1 11.32.79.78.78 0 0 1 .26 1.07Zm.11-2.83a14.43 14.43 0 0 0-11.9-.73.93.93 0 1 1-.66-1.74 16.29 16.29 0 0 1 13.49.84.93.93 0 0 1-.93 1.63Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="activity-info">
+              <div class="activity-title"></div>
+              <div class="activity-sub"></div>
+              <div class="activity-album"></div>
+            </div>
+          </div>
+
+          <div class="rpc-progress-wrap">
+            <div class="rpc-progress-track" id="rpc-progress-track" title="Nhấn để tua nhạc">
+              <div class="rpc-progress-fill" id="rpc-progress-fill"></div>
+            </div>
+            <div class="rpc-times">
+              <span id="rpc-elapsed">0:00</span>
+              <span id="rpc-duration">0:00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Status Bubble & Social Platform Cards -->
+      <section class="section-block social-cards-block" aria-label="Hồ sơ mạng xã hội">
+        <!-- Synced Lyric Bar -->
+        <div id="lyric-bar" class="status-bubble lyric-bar rain-surface" title="Lời bài hát đồng bộ theo nhạc">
+          <span class="lyric-icon">♪</span>
+          <span id="lyric-text" class="lyric-text">Đang chờ phát nhạc...</span>
+        </div>
+
+        <!-- Discord Card -->
+        <div id="discord-profile" class="glass-card platform-card rain-surface">
+          <div class="platform-main">
+            <div class="platform-avatar-wrap">
+              <div class="platform-avatar discord-av">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="30" fill="#111116" />
+                  <circle cx="24" cy="28" r="5" fill="#fff" />
+                  <circle cx="40" cy="28" r="5" fill="#fff" />
+                  <circle cx="25" cy="28" r="2.2" fill="#111" />
+                  <circle cx="41" cy="28" r="2.2" fill="#111" />
+                  <circle cx="15" cy="18" r="3" fill="#f43f5e" />
+                  <circle cx="49" cy="16" r="3.5" fill="#f59e0b" />
+                  <circle cx="51" cy="44" r="3" fill="#ec4899" />
+                </svg>
+              </div>
+              <span class="online-dot" title="Online"></span>
+            </div>
+            <div class="platform-info">
+              <div class="platform-top">
+                <span class="platform-name"></span>
+                <span class="platform-badge badge-discord">DISCORD</span>
+              </div>
+              <div class="platform-handle"></div>
+              <div class="discord-badges" aria-label="Huy hiệu Discord">
+                <span class="d-badge" title="HypeSquad">✦</span>
+                <span class="d-badge" title="Nitro">◈</span>
+                <span class="d-badge" title="Developer">⌘</span>
+                <span class="d-badge flower" title="Supporter">❀</span>
+              </div>
+            </div>
+            <div class="platform-actions">
+              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="icon-action-btn"
+                title="Mở Discord" aria-label="Mở Discord">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.2 13.5.2 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9L17.8 21a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.2 15.2c-1.2 0-2.1-1.1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.6 0c-1.2 0-2.1-1.1-2.1-2.4 0-1.3.9-2.4 2.1-2.4s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z" />
+                </svg>
+              </a>
+              <button id="copy-discord-btn" class="icon-action-btn" title="Sao chép tên người dùng"
+                aria-label="Sao chép tên Discord" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="platform-details">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Trạng thái</span>
+                <span class="detail-val"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Vai trò</span>
+                <span class="detail-val"></span>
+              </div>
+            </div>
+            <p class="detail-note"></p>
+          </div>
+        </div>
+
+        <!-- Facebook Card -->
+        <div id="facebook" class="glass-card platform-card rain-surface">
+          <div class="platform-main">
+            <div class="platform-avatar-wrap">
+              <div class="platform-avatar chibi-mini">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="30" fill="#18221e" />
+                  <circle cx="32" cy="35" r="17" fill="#ffe6d5" />
+                  <path d="M13 30 C15 15, 28 11, 32 11 C40 11, 50 16, 51 30 C46 22, 38 22, 32 28 C27 21, 18 22, 13 30Z"
+                    fill="#1e1b24" />
+                  <circle cx="25" cy="34" r="3" fill="#1b141a" />
+                  <circle cx="39" cy="34" r="3" fill="#1b141a" />
+                </svg>
+              </div>
+            </div>
+            <div class="platform-info">
+              <div class="platform-top">
+                <span class="platform-name"></span>
+                <span class="platform-badge badge-facebook">f FACEBOOK</span>
+              </div>
+              <div class="platform-handle"></div>
+              <div class="yt-stats fb-stats">
+                <span title="Người theo dõi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  0
+                </span>
+                <span title="Bạn bè">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                  0
+                </span>
+                <span title="Bài viết">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="7" y1="8" x2="17" y2="8" />
+                    <line x1="7" y1="12" x2="17" y2="12" />
+                    <line x1="7" y1="16" x2="13" y2="16" />
+                  </svg>
+                  0
+                </span>
+              </div>
+            </div>
+            <div class="platform-actions">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="icon-action-btn"
+                title="Facebook" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="platform-details">
+            <div class="detail-grid"></div>
+            <p class="detail-note"></p>
+          </div>
+        </div>
+
+        <!-- TikTok Card -->
+        <div id="tiktok" class="glass-card platform-card rain-surface">
+          <div class="platform-main">
+            <div class="platform-avatar-wrap">
+              <div class="platform-avatar chibi-mini">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="30" fill="#18221e" />
+                  <circle cx="32" cy="35" r="17" fill="#ffe6d5" />
+                  <path d="M13 30 C15 15, 28 11, 32 11 C40 11, 50 16, 51 30 C46 22, 38 22, 32 28 C27 21, 18 22, 13 30Z"
+                    fill="#1e1b24" />
+                  <circle cx="25" cy="34" r="3" fill="#1b141a" />
+                  <circle cx="39" cy="34" r="3" fill="#1b141a" />
+                </svg>
+              </div>
+            </div>
+            <div class="platform-info">
+              <div class="platform-top">
+                <span class="platform-name"></span>
+                <span class="platform-badge badge-tiktok">♪ TIKTOK</span>
+              </div>
+              <div class="platform-handle"></div>
+            </div>
+            <div class="platform-actions">
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="icon-action-btn"
+                title="TikTok" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="platform-details">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Chủ đề</span>
+                <span class="detail-val"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Hashtag</span>
+                <span class="detail-val"></span>
+              </div>
+            </div>
+            <p class="detail-note"></p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer class="bio-footer">
+        <div class="footer-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Việt Nam</span>
+        </div>
+        <button id="share-btn" class="footer-share-btn" title="Chia sẻ trang" aria-label="Chia sẻ trang" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Music Player Dock -->
+  <div id="music-floating-dock" class="music-floating-dock rain-surface" role="region" aria-label="Trình phát nhạc">
+    <div class="player-playlist" id="player-playlist" aria-label="Danh sách phát">
+      <div class="playlist-header">
+        <span>DANH SÁCH NHẠC</span>
+        <span class="playlist-hint">Nhấn để chuyển bài</span>
+      </div>
+      <div class="playlist-items" id="playlist-items"></div>
+    </div>
+
+    <div class="dock-main">
+      <div class="player-cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 3v3" />
+        </svg>
+      </div>
+      <div class="player-meta">
+        <div class="player-label">
+          <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          ĐANG PHÁT
+        </div>
+        <div id="track-title" class="player-title"></div>
+        <div id="track-artist" class="player-artist"></div>
+      </div>
+      <div class="dock-controls">
+        <button id="player-mute-btn" class="ctrl-icon-btn" title="Bật / Tắt tiếng" aria-label="Bật / Tắt tiếng"
+          type="button">
+          <svg id="volume-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <svg id="volume-off-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+        <button id="player-prev-btn" class="ctrl-icon-btn" title="Bài trước" aria-label="Bài trước" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="19 20 9 12 19 4 19 20" />
+            <rect x="5" y="4" width="2.5" height="16" rx="1" />
+          </svg>
+        </button>
+        <button id="player-play-btn" class="ctrl-play-btn" title="Phát / Tạm dừng" aria-label="Phát / Tạm dừng"
+          type="button">
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="7 4 20 12 7 20 7 4" />
+          </svg>
+          <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        </button>
+        <button id="player-next-btn" class="ctrl-icon-btn" title="Bài tiếp" aria-label="Bài tiếp" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 4 15 12 5 20 5 4" />
+            <rect x="16.5" y="4" width="2.5" height="16" rx="1" />
+          </svg>
+        </button>
+        <button id="player-list-btn" class="ctrl-icon-btn" title="Danh sách nhạc" aria-label="Danh sách nhạc"
+          type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="player-progress-track" id="player-progress-track">
+      <div class="player-progress-fill" id="player-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box glass-card rain-surface">
+      <div class="modal-header">
+        <h2 id="modal-title">Tiêu đề</h2>
+        <button id="modal-close-btn" class="modal-close" aria-label="Đóng" type="button">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Avatar Zoom Lightbox -->
+  <div id="avatar-lightbox" class="avatar-lightbox hidden" role="dialog" aria-modal="true" aria-label="Phóng to ảnh đại diện">
+    <div class="avatar-lightbox-inner">
+      <button id="avatar-lightbox-close" class="avatar-lightbox-close" aria-label="Đóng" type="button">&times;</button>
+      <div id="avatar-lightbox-stage" class="avatar-lightbox-stage"></div>
+      <div id="avatar-lightbox-name" class="avatar-lightbox-name"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
