@@ -3,7 +3,7 @@
    ========================================================= */
 window.BIO_CONFIG = {
   // 1. Ảnh bìa & nền động (dán đường dẫn file trong máy/project hoặc URL: .gif, .webp, .png, .jpg, .mp4, .webm)
-  // Ví dụ: backgroundMedia: "assets/bg.gif" hoặc bannerMedia: "assets/banner.mp4"
+  // Ví dụ: backgroundMedia: "assets/bg.gif" hoặc bannerMedia: "assets/banner.mp4"  
   // Để "" nếu muốn dùng hiệu ứng canvas động mặc định
   media: {
     backgroundMedia: "pic/bg1.mp4",
