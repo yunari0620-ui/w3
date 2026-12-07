@@ -25,9 +25,9 @@ window.BIO_CONFIG = {
     location: "Viet Nam",
     socialLinks: {
       tiktok: "https://www.tiktok.com/@wzqty.06", // Để "" sẽ tự lấy link ở tiktokCard.url
-      discord: "https://discord.com/users/878498815357894716", // Để "" sẽ tự lấy link ở discordCard.url
+      discord: "https://discord.com/users/1465381164075454561", // Để "" sẽ tự lấy link ở discordCard.url
       facebook: "https://www.facebook.com/profile.php?id=100082639722723", // Dán link Facebook của bạn vào đây
-      spotify: "https://open.spotify.com/user/31qfycl2htfcgdiqiep4vhbqp4fq?si=8b1c9b932f684f99", // Dán link Spotify của bạn vào đây
+      spotify: "https://open.spotify.com/user/31dxoazfyfupnd3ykx3bayj55iau", // Dán link Spotify của bạn vào đây
       email: "[EMAIL_ADDRESS]", // Dán địa chỉ email của bạn vào đây (vd: "ten@gmail.com")
     },
   },
