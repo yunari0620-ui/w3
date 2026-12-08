@@ -18,7 +18,7 @@ window.BIO_CONFIG = {
     avatarFrame: "https://cdn.discordapp.com/media/v1/collectibles-shop/1574561354172338366/animated", // Đường dẫn ảnh/GIF viền Discord (Avatar Decoration) cho avatar chính (để "" nếu không dùng ảnh)
     discordBorder: true, // true: bật viền phát sáng phong cách Discord quanh avatar chính
     name: "nii",
-    subtitle: "＞︿＜",
+    subtitle: "Chi Khang",
     initialViews: 3811,
     quote:
       "",
